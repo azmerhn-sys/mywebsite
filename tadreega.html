@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تدريجه – احجز حلاقتك في المحل</title>
+<meta name="claude:search" content="تدريجه: موقع عربي لحجز مواعيد الحلاقة في المحلات. بيعرض محلات الحلاقة بعنوانها وتليفونها وصورها وخدماتها وأسعارها، والأقرب للعميل بيظهر الأول. العميل يختار الخدمات والموعد ويبعت الحجز للحلاق، وصاحب الموقع بيضيف المحلات ويتابع الحجوزات.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#14213d;--mute:#5b6478;--line:#dde2ec;--red:#c8102e;--blue:#1d3a8a;--field:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1524;--card:#18203a;--ink:#eef1f8;--mute:#a3acc2;--line:#2b3556;--red:#ff4d65;--blue:#7fa0ff;--field:#111833}}
+:root[data-theme="dark"]{--bg:#0f1524;--card:#18203a;--ink:#eef1f8;--mute:#a3acc2;--line:#2b3556;--red:#ff4d65;--blue:#7fa0ff;--field:#111833}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Tajawal,Tahoma,sans-serif}
+.pole{height:12px;background:repeating-linear-gradient(-45deg,#c8102e 0 14px,#fff 14px 28px,#1d3a8a 28px 42px)}
+header{padding:28px 20px 20px;max-width:1000px;margin:auto}
+h1{font:700 clamp(30px,7vw,52px)/1.2 "Reem Kufi",Tajawal,sans-serif;margin:0 0 6px}
+header p{margin:0;color:var(--mute);max-width:46ch}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.bar input{flex:1 1 220px;width:auto}
+button,.btn{font:700 15px Tajawal,sans-serif;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--red);color:#fff;text-decoration:none;display:inline-block;text-align:center}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.wrap{max-width:1000px;margin:auto;padding:0 20px 95px;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.main{aspect-ratio:16/10;width:100%;object-fit:cover;display:block;background:var(--line)}
+.thumbs{display:flex;gap:6px;padding:8px 12px 0;overflow-x:auto}
+.thumbs img{width:54px;height:40px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid transparent;flex:none}
+.thumbs img.on{border-color:var(--red)}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h2{font:700 22px "Reem Kufi",Tajawal,sans-serif;margin:0}
+.meta{color:var(--mute);font-size:14px;margin:0}
+.meta a{color:var(--blue);font-weight:700}
+.svc{list-style:none;margin:0;padding:0;border-top:1px dashed var(--line)}
+.svc li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.svc b{color:var(--red);white-space:nowrap}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.acts .btn,.acts button{flex:1}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 0}
+.ov{position:fixed;inset:0;background:rgba(10,14,28,.6);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 12px;z-index:30}
+.ov.open{display:flex}
+.modal{background:var(--card);border-radius:16px;width:100%;max-width:560px;padding:18px;border:1px solid var(--line)}
+.modal h3{font:700 24px "Reem Kufi",Tajawal,sans-serif;margin:0 0 12px}
+label{display:block;font-weight:500;font-size:14px;margin:10px 0 4px}
+.row{display:grid;grid-template-columns:1fr 110px 40px;gap:8px;margin-bottom:8px}
+.row button{padding:0;background:transparent;color:var(--red);border:1px solid var(--line);font-size:20px}
+.ph{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ph div{position:relative}
+.ph img{width:78px;height:58px;object-fit:cover;border-radius:8px;display:block}
+.ph button{position:absolute;top:-6px;inset-inline-start:-6px;width:22px;height:22px;padding:0;border-radius:50%;font-size:14px;line-height:1}
+.chk{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;cursor:pointer;font-weight:500}
+.chk input{width:20px;height:20px;padding:0}
+.chk span{flex:1}.chk b{color:var(--red)}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin:12px 0;padding-top:10px;border-top:2px solid var(--ink)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.foot{display:flex;gap:8px;margin-top:14px}.foot>*{flex:1}
+.err{color:var(--red);font-size:14px;min-height:20px;margin:6px 0 0}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.polebig{width:54px;height:150px;border-radius:27px;border:4px solid var(--ink);background:repeating-linear-gradient(-45deg,#c8102e 0 16px,#fff 16px 32px,#1d3a8a 32px 48px);background-size:67.88px 67.88px;animation:spin 2s linear infinite;flex:none}
+@keyframes spin{to{background-position:0 67.88px}}
+@media (prefers-reduced-motion:reduce){.polebig{animation:none}}
+.star{color:#d89b00;font-weight:700;white-space:nowrap}
+.badge{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:0 10px;font-size:13px;color:var(--mute)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+select.s{width:auto}
+.hb{padding:0 10px;font-size:20px;color:var(--red);line-height:1.6}
+.badge.d{background:var(--blue);color:var(--bg);border-color:var(--blue);font-weight:700}
+.bar .s{flex:0 1 auto}
+.wide{max-width:760px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button{background:transparent;color:var(--ink);border:1px solid var(--line)}.tabs button.on{background:var(--ink);color:var(--bg)}.tr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--line)}.tr>span{flex:1 1 160px}.tr button{padding:6px 12px}
+#addB,#ordB{display:none}
+body.own #addB,body.own #ordB{display:inline-block}
+.locm{max-width:1000px;margin:0 auto 12px;padding:0 20px;color:var(--mute);min-height:0}.locm.e{color:var(--red)}
+body{background:radial-gradient(900px 380px at 90% -5%,rgba(200,16,46,.10),transparent 70%),var(--bg)}
+header{max-width:none;margin:0;padding:36px 20px 30px;background:linear-gradient(135deg,#0e1a3a 0%,#1d3a8a 75%);color:#fff}
+header>.hero,header>.bar{max-width:1000px;margin-inline:auto}
+header p{color:#cdd6f0;font-size:18px}
+h1{color:#fff;font-size:clamp(40px,10vw,68px)}
+.polebig{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+.bar{background:var(--card);padding:10px;border-radius:18px;box-shadow:0 12px 32px rgba(0,0,0,.28);margin-top:24px}
+button,.btn{border-radius:999px}
+.card{border-radius:22px;box-shadow:0 8px 26px rgba(20,33,61,.10);border:0}
+.main{aspect-ratio:16/9}
+.body h2{font-size:24px}
+.badge{background:rgba(29,58,138,.09);border-color:transparent;color:var(--ink)}
+.hb{font-size:14px;padding:4px 12px}
+.lk.on{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.svc li b{background:rgba(200,16,46,.10);border-radius:999px;padding:0 10px}
+.wrap{padding-top:26px}
+.dashB{position:fixed;right:14px;bottom:calc(44px + env(safe-area-inset-bottom,0px));z-index:25;writing-mode:horizontal-tb;border-radius:999px;padding:9px 18px;background:var(--ink);color:var(--bg);font-size:13px;letter-spacing:.3px;box-shadow:0 6px 18px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18)}
+.bk{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;font-size:14px}
+.toast{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:30px;z-index:40;display:none}
+
+/* Splash Animation */
+.splash{position:fixed;inset:0;z-index:999;background:radial-gradient(circle at 50% 42%,#1d3a8a 0%,#0d1733 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity .65s ease,visibility .65s ease}
+.splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.stage{position:relative;width:300px;height:220px;display:flex;align-items:center;justify-content:center}
+.halo{position:absolute;width:168px;height:168px;border-radius:50%;border:2px dashed rgba(255,255,255,.25);opacity:0;transform:scale(.4);animation:haloIn 1.4s cubic-bezier(.22,1,.36,1) .85s forwards}
+.tool{position:absolute;opacity:0;filter:drop-shadow(0 8px 16px rgba(0,0,0,.45))}
+.t-dryer{width:84px;animation:flyDryer 1.35s cubic-bezier(.22,1,.36,1) .05s forwards}
+.t-clipper{width:74px;animation:flyClipper 1.35s cubic-bezier(.22,1,.36,1) .22s forwards}
+.t-scissor1{width:68px;animation:flyScissor1 1.35s cubic-bezier(.22,1,.36,1) .38s forwards}
+.t-scissor2{width:64px;animation:flyScissor2 1.35s cubic-bezier(.22,1,.36,1) .52s forwards}
+.t-comb{width:62px;animation:flyComb 1.35s cubic-bezier(.22,1,.36,1) .66s forwards}
+.spark{position:absolute;width:8px;height:8px;border-radius:50%;background:#ffd166;opacity:0;animation:sparkBurst .7s ease-out 1.25s forwards}
+.sp1{--dx:-75px;--dy:-55px}
+.sp2{--dx:78px;--dy:-50px}
+.sp3{--dx:-82px;--dy:48px}
+.sp4{--dx:80px;--dy:52px}
+.welcome-box{text-align:center;margin-top:8px;opacity:0;transform:translateY(18px) scale(.94);animation:welcomeShow .8s cubic-bezier(.22,1,.36,1) 1.45s forwards}
+.welcome-title{direction:ltr;font:700 clamp(28px,7vw,42px)/1.25 "Reem Kufi",Tajawal,sans-serif;color:#fff;letter-spacing:.6px;text-shadow:0 6px 24px rgba(0,0,0,.45)}
+.welcome-sub{color:#cdd6f0;font-size:15px;margin-top:4px}
+
+@keyframes flyDryer{0%{opacity:0;transform:translate(-190px,-120px) rotate(-45deg) scale(.6)}65%{opacity:1;transform:translate(-56px,-10px) rotate(-14deg) scale(1.06)}100%{opacity:1;transform:translate(-64px,-8px) rotate(-18deg) scale(1)}}
+@keyframes flyClipper{0%{opacity:0;transform:translate(190px,-110px) rotate(50deg) scale(.6)}65%{opacity:1;transform:translate(62px,-12px) rotate(18deg) scale(1.06)}100%{opacity:1;transform:translate(68px,-10px) rotate(22deg) scale(1)}}
+@keyframes flyScissor1{0%{opacity:0;transform:translate(-160px,130px) rotate(-65deg) scale(.6)}65%{opacity:1;transform:translate(-26px,22px) rotate(-12deg) scale(1.06)}100%{opacity:1;transform:translate(-30px,24px) rotate(-16deg) scale(1)}}
+@keyframes flyScissor2{0%{opacity:0;transform:translate(165px,135px) rotate(70deg) scale(.6)}65%{opacity:1;transform:translate(28px,24px) rotate(15deg) scale(1.06)}100%{opacity:1;transform:translate(32px,26px) rotate(20deg) scale(1)}}
+@keyframes flyComb{0%{opacity:0;transform:translate(0,-175px) rotate(25deg) scale(.6)}65%{opacity:1;transform:translate(0,-52px) rotate(0deg) scale(1.06)}100%{opacity:1;transform:translate(0,-48px) rotate(0deg) scale(1)}}
+@keyframes haloIn{0%{opacity:0;transform:scale(.4) rotate(0deg)}100%{opacity:1;transform:scale(1) rotate(90deg)}}
+@keyframes sparkBurst{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(0)}}
+@keyframes welcomeShow{0%{opacity:0;transform:translateY(18px) scale(.94)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media (prefers-reduced-motion:reduce){.splash{display:none}}
+</style>
+</head>
+<body>
+
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="stage">
+    <div class="halo"></div>
+    <svg class="tool t-dryer" viewBox="0 0 120 90"><rect x="14" y="20" width="56" height="32" rx="14" fill="#ff4d65" stroke="#fff" stroke-width="3"/><path d="M68 23 L94 15 L94 49 L68 41 Z" fill="#eef1f8"/><rect x="34" y="48" width="16" height="30" rx="6" fill="#14213d" stroke="#fff" stroke-width="2.5"/><circle cx="32" cy="36" r="6" fill="#ffd166"/></svg>
+    <svg class="tool t-clipper" viewBox="0 0 90 120"><rect x="24" y="34" width="42" height="68" rx="14" fill="#14213d" stroke="#fff" stroke-width="3"/><rect x="30" y="14" width="30" height="22" rx="4" fill="#cdd6f0" stroke="#fff" stroke-width="2.5"/><path d="M32 14 V22 M38 14 V22 M45 14 V22 M52 14 V22 M58 14 V22" stroke="#14213d" stroke-width="2.2"/><circle cx="45" cy="64" r="7" fill="#ff4d65"/></svg>
+    <svg class="tool t-scissor1" viewBox="0 0 100 100"><line x1="25" y1="22" x2="78" y2="75" stroke="#eef1f8" stroke-width="6" stroke-linecap="round"/><line x1="78" y1="22" x2="25" y2="75" stroke="#cdd6f0" stroke-width="6" stroke-linecap="round"/><circle cx="51" cy="48" r="5" fill="#ff4d65"/><circle cx="20" cy="18" r="10" fill="none" stroke="#ffd166" stroke-width="4.5"/><circle cx="20" cy="78" r="10" fill="none" stroke="#ffd166" stroke-width="4.5"/></svg>
+    <svg class="tool t-scissor2" viewBox="0 0 100 100"><line x1="24" y1="24" x2="76" y2="76" stroke="#7fa0ff" stroke-width="6" stroke-linecap="round"/><line x1="76" y1="24" x2="24" y2="76" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="#ffd166"/><circle cx="80" cy="20" r="9.5" fill="none" stroke="#ff4d65" stroke-width="4.5"/><circle cx="80" cy="80" r="9.5" fill="none" stroke="#ff4d65" stroke-width="4.5"/></svg>
+    <svg class="tool t-comb" viewBox="0 0 110 50"><rect x="10" y="10" width="90" height="12" rx="6" fill="#ffd166" stroke="#fff" stroke-width="2"/><path d="M18 22 V40 M27 22 V40 M36 22 V40 M45 22 V40 M54 22 V40 M63 22 V40 M72 22 V40 M81 22 V40 M90 22 V40" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+    <span class="spark sp1"></span><span class="spark sp2"></span><span class="spark sp3"></span><span class="spark sp4"></span>
+  </div>
+  <div class="welcome-box">
+    <div class="welcome-title">Welcome to Tadreega</div>
+    <div class="welcome-sub">احجز موعدك في المحل بسهولة</div>
+  </div>
+</div>
+
+<div class="pole"></div>
+<header>
+  <div class="hero"><div><h1>تدريجه</h1>
+  <p>اختار حلاقك، حدد الخدمات والموعد، واحجز مكانك في المحل.</p></div><div class="polebig" aria-hidden="true"></div></div>
+  <div class="bar">
+    <input id="q" type="search" placeholder="ابحث باسم الحلاق أو المنطقة" aria-label="بحث">
+    <select id="so" class="s" aria-label="الترتيب"><option value="">الترتيب العادي</option><option value="d">الأقرب لي</option><option value="l">الأكثر إعجابًا</option><option value="r">الأعلى تقييمًا</option><option value="p">الأرخص أولًا</option></select><select id="myLoc" class="s" aria-label="منطقتك"><option value="">اختار منطقتك</option></select><button id="gpsB">📍 حدد موقعي</button><button class="ghost" id="favB">♡ المفضلة</button><button class="ghost" id="mineB">حجوزاتي</button><button class="ghost" id="ordB">لوحة التحكم</button><button id="addB">+ أضف حلاق</button>
+  </div>
+</header>
+<p id="locM" class="locm" role="status"></p>
+<main class="wrap" id="list"></main>
+
+<div class="ov" id="ovAdm"><div class="modal wide" role="dialog" aria-modal="true"><h3>لوحة التحكم</h3><div class="tabs" id="tabs"><button data-t="b">الحلاقين</button><button data-t="c">أنواع الحلاقة</button><button data-t="o">الحجوزات</button><button data-t="s">الإعدادات</button></div><div id="admBody"></div><div class="foot"><button class="ghost" data-close>إغلاق</button></div></div></div>
+<datalist id="cat"></datalist>
+<div class="ov" id="ovForm"><div class="modal" role="dialog" aria-modal="true">
+  <h3 id="fTitle">إضافة حلاق</h3>
+  <label for="fName">اسم الحلاق أو المحل</label><input id="fName">
+  <label for="fArea">المنطقة</label><input id="fArea" placeholder="مثال: مدينة نصر">
+  <label for="fAddr">العنوان</label><input id="fAddr">
+  <label for="fPhone">رقم التليفون</label><input id="fPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx">
+  <label for="fRate">التقييم</label><select id="fRate"><option value="5">5 نجوم</option><option value="4.5">4.5 نجوم</option><option value="4">4 نجوم</option><option value="3.5">3.5 نجوم</option></select>
+  <label for="fLoc">موقع المحل (عشان العملاء القريبين يلاقوك)</label><select id="fLoc"><option value="">اختار المنطقة</option></select><button class="ghost" id="fGps" type="button" style="margin-top:6px">📍 استخدم موقعي الحالي</button><p class="meta" id="fLocT"></p>
+  <label for="fPh">صور المحل</label><input id="fPh" type="file" accept="image/*" multiple>
+  <div class="ph" id="fPhList"></div>
+  <label>الخدمات والأسعار (بالجنيه)</label>
+  <div id="fSvc"></div>
+  <button class="ghost" id="addS" type="button">+ خدمة جديدة</button> <button class="ghost" id="addCat" type="button">+ كل أنواع الحلاقة</button>
+  <p class="err" id="fErr" role="alert"></p>
+  <div class="foot"><button id="fSave">حفظ</button><button class="ghost" data-close>إلغاء</button></div>
+</div></div>
+
+<div class="ov" id="ovBook"><div class="modal" role="dialog" aria-modal="true" id="bookBox"></div></div>
+<div class="ov" id="ovMine"><div class="modal" role="dialog" aria-modal="true" id="mineBox"></div></div>
+<button class="dashB" id="dashB" type="button" aria-label="Dashboard">⚙ Dashboard</button>
+<div class="ov" id="ovPw"><div class="modal" role="dialog" aria-modal="true" style="max-width:340px"><h3>Dashboard</h3><label for="pw">الباسورد</label><input id="pw" type="password" inputmode="numeric" autocomplete="off"><p class="err" id="pwE" role="alert"></p><div class="foot"><button id="pwGo">دخول</button><button class="ghost" data-close>إلغاء</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+setTimeout(function(){var sp=document.getElementById('splash');if(sp)sp.classList.add('hide')},2800);
+
+var cfg={from:10,to:22},cat=[],tab='b',data=[],loaded=false,orders=[],isOwner=false,uid=null,db=null,assets=null,fp=[],editId=null,openThumb={};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ph(i,t){var c=[['#1d3a8a','#c8102e'],['#14213d','#1d3a8a'],['#c8102e','#14213d']][i%3];
+ var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs><rect width="320" height="200" fill="url(#g)"/><text x="160" y="118" font-size="70" text-anchor="middle" fill="#fff" opacity=".9">✂</text></svg>';
+ return 'data:image/svg+xml;utf8,'+encodeURIComponent(s)}
+function $(i){return document.getElementById(i)}
+function mn(b){return b.services.length?Math.min.apply(null,b.services.map(function(s){return s.p})):1e9}
+
+function loadLocal(){
+ try{var d=JSON.parse(localStorage.getItem('barbers-v1'));if(Array.isArray(d))data=d}catch(e){}
+ try{var o=JSON.parse(localStorage.getItem('all-bookings-v1'));if(Array.isArray(o))orders=o}catch(e){}
+ try{var c=JSON.parse(localStorage.getItem('cat-v1'));if(Array.isArray(c)&&c.length){cat=c;fillCat()}}catch(e){}
+ try{var s=JSON.parse(localStorage.getItem('cfg-v1'));if(s)Object.assign(cfg,s)}catch(e){}
+ loaded=true;
+}
+function saveLocalBarbers(){
+ try{localStorage.setItem('barbers-v1',JSON.stringify(data))}catch(e){toast('مساحة التخزين ممتلئة، قلل عدد أو حجم الصور')}
+}
+
+function render(){
+ var q=$('q').value.trim(),h='',L=data.filter(function(b){return !q||(b.name+' '+b.area).indexOf(q)>-1}),so=$('so').value;
+ if(onlyFav)L=L.filter(function(b){return fav.indexOf(b.id)>-1});if(so=='d')L.sort(function(a,b){var x=dist(a),y=dist(b);return (x==null?1e9:x)-(y==null?1e9:y)});if(so=='p')L.sort(function(a,b){return mn(a)-mn(b)});if(so=='l')L.sort(function(a,b){return (lc[b.id]||0)-(lc[a.id]||0)});if(so=='r')L.sort(function(a,b){return (b.rate||4.5)-(a.rate||4.5)});
+ if(!loaded)h='<p class="empty">جاري التحميل…</p>';else if(!L.length)h='<p class="empty">'+(data.length?'مفيش حلاقين مطابقين للبحث.':(isOwner?'ابدأ بإضافة أول حلاق من زرار «+ أضف حلاق».':'لسه مفيش حلاقين، ارجع قريب.'))+'</p>';
+ L.forEach(function(b,i){
+  var imgs=b.photos.length?b.photos:[ph(i)],k=openThumb[b.id]||0;if(k>=imgs.length)k=0;
+  h+='<article class="card"><img class="main" id="m'+b.id+'" src="'+imgs[k]+'" alt="صورة '+esc(b.name)+'">';
+  if(imgs.length>1){h+='<div class="thumbs">';imgs.forEach(function(s,j){h+='<img src="'+s+'" data-b="'+b.id+'" data-j="'+j+'" class="'+(j==k?'on':'')+'" alt="صورة '+(j+1)+'">'});h+='</div>'}
+  h+='<div class="body"><div class="top"><h2>'+esc(b.name)+'</h2><span class="star">★ '+(b.rate||4.5)+'</span><button class="ghost hb" data-fav="'+b.id+'" aria-label="مفضلة">'+(fav.indexOf(b.id)>-1?'♥ محفوظ':'♡ حفظ')+'</button></div>'+(dist(b)!=null?'<span class="badge d">📍 '+(i==0&&so=='d'?'الأقرب ليك – ':'')+distTxt(b)+'</span>':'')+(lc[b.id]?'<span class="badge">👍 '+lc[b.id]+' عميل أعجبهم</span>':'')+(b.services.length?'<span class="badge">يبدأ من '+mn(b)+' جنيه</span>':'')+'<p class="meta">'+esc(b.area)+' – '+esc(b.address)+'</p><p class="meta">تليفون: <a href="tel:'+esc(b.phone)+'" dir="ltr">'+esc(b.phone)+'</a></p><ul class="svc">';
+  if(!b.services.length)h+='<li>لسه مفيش خدمات مضافة</li>';
+  b.services.forEach(function(s){h+='<li><span>'+esc(s.n)+'</span><b>'+esc(s.p)+' جنيه</b></li>'});
+  h+='</ul><div class="acts"><button class="ghost lk'+(myL.indexOf(b.id)>-1?' on':'')+'" data-like="'+b.id+'" aria-label="إعجاب">👍 '+(lc[b.id]||0)+'</button><button data-book="'+b.id+'"'+(b.services.length?'':' disabled')+'>احجز حلاقة</button><a class="btn ghost" target="_blank" rel="noopener" href="'+esc(mapUrl(b))+'">خريطة</a></div></div></article>'});
+ $('list').innerHTML=h}
+
+$('list').addEventListener('click',function(e){var t=e.target;
+ if(t.dataset.j!==undefined){openThumb[t.dataset.b]=+t.dataset.j;render();return}
+ if(t.dataset.like){toggleLike(t.dataset.like);return}
+ if(t.dataset.fav){var fi=t.dataset.fav,fk=fav.indexOf(fi);if(fk>-1)fav.splice(fk,1);else fav.push(fi);saveFav();render();return}
+ if(t.dataset.book)bookOpen(t.dataset.book)});
+
+$('q').addEventListener('input',render);
+document.addEventListener('click',function(e){var t=e.target;if(t.hasAttribute('data-close'))t.closest('.ov').classList.remove('open');else if(t.classList.contains('ov'))t.classList.remove('open')});
+
+/* form */
+function svcRow(n,p){var d=document.createElement('div');d.className='row';
+ d.innerHTML='<input list="cat" placeholder="اسم الخدمة" value="'+esc(n)+'" aria-label="اسم الخدمة"><input type="number" min="0" inputmode="numeric" placeholder="السعر" value="'+esc(p)+'" aria-label="السعر"><button type="button" aria-label="حذف الخدمة">×</button>';
+ d.lastChild.onclick=function(){d.remove()};d.firstChild.onchange=function(){var c=cat.filter(function(x){return x.n==d.firstChild.value})[0],pi=d.children[1];if(c&&!pi.value)pi.value=c.p};$('fSvc').appendChild(d)}
+function phRender(){var h='';fp.forEach(function(s,i){h+='<div><img src="'+s+'" alt="صورة"><button type="button" data-rp="'+i+'" aria-label="حذف الصورة">×</button></div>'});$('fPhList').innerHTML=h}
+$('fPhList').addEventListener('click',function(e){if(e.target.dataset.rp){fp.splice(+e.target.dataset.rp,1);phRender()}});
+
+function shrink(f){
+ return new Promise(function(ok){
+  var r=new FileReader();
+  r.onload=function(){
+   var im=new Image();
+   im.onload=function(){
+    var m=640,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');
+    c.width=im.width*k;c.height=im.height*k;
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    if(assets){
+     c.toBlob(function(bl){ok({type:'blob',data:bl})},'image/jpeg',.72);
+    }else{
+     ok({type:'url',data:c.toDataURL('image/jpeg',.68)});
+    }
+   };
+   im.onerror=function(){ok(null)};
+   im.src=r.result;
+  };
+  r.readAsDataURL(f);
+ });
+}
+
+$('fPh').addEventListener('change',function(e){
+ var files=[].slice.call(e.target.files);
+ if(!files.length)return;
+ $('fErr').textContent='جاري تجهيز الصور…';
+ Promise.all(files.map(function(f){
+  return shrink(f).then(function(res){
+   if(!res)return null;
+   if(res.type==='blob'&&assets){
+    return assets.upload(res.data).then(function(r){return r.url});
+   }
+   return res.data;
+  });
+ })).then(function(a){
+  fp=fp.concat(a.filter(Boolean));
+  phRender();
+  $('fPh').value='';
+  $('fErr').textContent='';
+ }).catch(function(){
+  $('fErr').textContent='تعذر إضافة الصور، جرّب تاني.';
+ });
+});
+
+function formOpen(id){editId=id||null;var b=id?data.filter(function(x){return x.id==id})[0]:{name:'',area:'',address:'',phone:'',photos:[],services:[{n:'حلاقة شعر',p:''}]};
+ $('fTitle').textContent=id?'تعديل بيانات الحلاق':'إضافة حلاق';
+ $('fName').value=b.name;$('fArea').value=b.area;$('fAddr').value=b.address;$('fPhone').value=b.phone;$('fRate').value=b.rate||4.5;fc=b.lat!=null?[b.lat,b.lng]:null;$('fLocT').textContent=fc?'تم تحديد الموقع ✔':'لازم تحدد الموقع عشان يظهر للعملاء حسب القرب.';$('fLoc').value='';$('fErr').textContent='';
+ fp=b.photos.slice();phRender();$('fSvc').innerHTML='';b.services.forEach(function(s){svcRow(s.n,s.p)});$('ovForm').classList.add('open')}
+$('addB').onclick=function(){formOpen()};
+$('addS').onclick=function(){svcRow('','')};
+$('fSave').onclick=function(){
+ var n=$('fName').value.trim(),a=$('fArea').value.trim(),ad=$('fAddr').value.trim(),p=$('fPhone').value.trim(),sv=[];
+ document.querySelectorAll('#fSvc .row').forEach(function(r){var i=r.querySelectorAll('input'),x=i[0].value.trim(),y=parseFloat(i[1].value);if(x&&y>=0)sv.push({n:x,p:y})});
+ if(!n||!ad||!p){$('fErr').textContent='اكتب الاسم والعنوان ورقم التليفون.';return}
+ if(!/^[0-9+\s-]{8,16}$/.test(p)){$('fErr').textContent='رقم التليفون غير صحيح.';return}
+ var o={name:n,area:a,address:ad,phone:p,rate:+$('fRate').value,lat:fc?fc[0]:null,lng:fc?fc[1]:null,photos:fp.slice(),services:sv};
+ if(db){
+  var ref=editId?db.doc('barbers/'+editId):db.collection('barbers').doc();
+  $('fSave').disabled=true;
+  ref.set(o).then(function(){$('ovForm').classList.remove('open');toast('تم الحفظ ✔')},function(){$('fErr').textContent='مقدرناش نحفظ. تأكد إنك صاحب الموقع.'}).then(function(){$('fSave').disabled=false});
+ }else{
+  if(editId){
+   data=data.map(function(x){return x.id==editId?Object.assign({},o,{id:editId}):x});
+  }else{
+   o.id='b_'+Date.now();
+   data.unshift(o);
+  }
+  saveLocalBarbers();
+  render();
+  if($('ovAdm').classList.contains('open')&&tab=='b')admDraw();
+  $('ovForm').classList.remove('open');
+  toast('تم الحفظ ✔');
+ }
+};
+
+/* booking (in-shop only + optional note) */
+function bookOpen(id){var b=data.filter(function(x){return x.id==id})[0],h='<h3>حجز في محل '+esc(b.name)+'</h3><label>اختار الخدمات</label>';
+ b.services.forEach(function(s,i){h+='<label class="chk"><input type="checkbox" data-i="'+i+'" data-p="'+s.p+'"><span>'+esc(s.n)+'</span><b>'+esc(s.p)+' جنيه</b></label>'});
+ var d=new Date(),mn=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+ h+='<div class="tot"><span>الإجمالي</span><span id="tot">0 جنيه</span></div><div class="g2"><div><label for="bD">اليوم</label><input id="bD" type="date" min="'+mn+'" value="'+mn+'"></div><div><label for="bT">الساعة</label><select id="bT">';
+ for(var t=cfg.from;t<=cfg.to;t++)h+='<option value="'+t+':00">'+(t>12?t-12:t)+':00 '+(t>=12?'م':'ص')+'</option>';
+ h+='</select></div></div><label for="bN">اسمك</label><input id="bN"><label for="bP">رقم تليفونك</label><input id="bP" type="tel" inputmode="tel"><label for="bNote">ملاحظة (اختياري)</label><textarea id="bNote" rows="2" placeholder="مثال: تدريج خفيف، أو أي ملاحظة للحلاق…"></textarea><p class="err" id="bE" role="alert"></p><div class="foot"><button id="bGo">تأكيد الحجز</button><button class="ghost" data-close>إلغاء</button></div>';
+ $('bookBox').innerHTML=h;$('ovBook').classList.add('open');
+ $('bookBox').onchange=function(){var s=0;$('bookBox').querySelectorAll('.chk input:checked').forEach(function(c){s+=+c.dataset.p});$('tot').textContent=s+' جنيه'};
+ $('bGo').onclick=function(){
+  var sel=[],s=0;$('bookBox').querySelectorAll('.chk input:checked').forEach(function(c){var x=b.services[+c.dataset.i];sel.push(x.n);s+=x.p});
+  var nm=$('bN').value.trim(),ph=$('bP').value.trim(),nt=$('bNote').value.trim();
+  if(!sel.length||!nm||!ph){$('bE').textContent='اختار خدمة واحدة على الأقل واكتب اسمك وتليفونك.';return}
+  var msg='حجز حلاقة في المحل ('+b.name+')
+الاسم: '+nm+'
+التليفون: '+ph+'
+الخدمات: '+sel.join('، ')+'
+الموعد: '+$('bD').value+' الساعة '+$('bT').value+(nt?'
+ملاحظة: '+nt:'')+'
+الإجمالي: '+s+' جنيه';
+  var w=b.phone.replace(/\D/g,'');if(w.charAt(0)=='0')w='2'+w;try{window.open('https://wa.me/'+w+'?text='+encodeURIComponent(msg),'_blank','noopener')}catch(e){}
+  mine.unshift({b:b.name,s:sel.join('، '),t:s,d:$('bD').value,h:$('bT').value,note:nt});saveM();
+  var bk={barber:b.id,bn:b.name,cn:nm,cp:ph,note:nt,sv:sel.join('، '),tot:s,d:$('bD').value,h:$('bT').value,ts:Date.now(),st:'new'};
+  orders.unshift(bk);
+  try{localStorage.setItem('all-bookings-v1',JSON.stringify(orders))}catch(e){}
+  if(db&&uid){var rf=db.doc('bookings/'+uid);rf.get().then(function(sn){var A=sn.exists?(sn.data().list||[]):[];A.push(bk);return rf.set({list:A})}).then(function(){toast('الحجز وصل للحلاق ✔')},function(){toast('تعذر إرسال الحجز، ابعته واتساب')})}else toast('تم حفظ الحجز وأُعدّ للواتساب ✔');
+  $('bookBox').innerHTML='<h3>حجزك جاهز</h3><p>المحل: <b>'+esc(b.name)+'</b><br>الخدمات: '+esc(sel.join('، '))+(nt?'<br>ملاحظة: '+esc(nt):'')+'<br>الإجمالي: <b>'+s+' جنيه</b></p><p class="meta">الحجز اتفتح لك على واتساب الحلاق. لو ماتفتحش تلقائيًا اضغط الزرار.</p><div class="foot"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+w+'?text='+encodeURIComponent(msg)+'">ابعت على واتساب</a><button class="ghost" data-close>تمام</button></div>'}}
+
+var mine=[];try{mine=JSON.parse(localStorage.getItem('bookings-v1'))||[]}catch(e){}
+function saveM(){try{localStorage.setItem('bookings-v1',JSON.stringify(mine))}catch(e){}}
+function toast(t){var x=$('toast');x.textContent=t;x.style.display='block';setTimeout(function(){x.style.display='none'},2200)}
+$('so').addEventListener('change',render);
+$('mineB').onclick=function(){var h='<h3>حجوزاتي</h3>';if(!mine.length)h+='<p class="meta">لسه معملتش أي حجز.</p>';mine.forEach(function(m){h+='<div class="bk"><b>'+esc(m.b)+'</b><br>'+esc(m.s)+'<br>'+esc(m.d)+' – '+esc(m.h)+' – '+esc(m.t)+' جنيه'+(m.note?'<br><small>ملاحظة: '+esc(m.note)+'</small>':'')+'</div>'});h+='<div class="foot"><button class="ghost" data-close>إغلاق</button></div>';$('mineBox').innerHTML=h;$('ovMine').classList.add('open')};
+
+var AREAS={'وسط البلد':[30.0444,31.2357],'مدينة نصر':[30.0561,31.33],'مصر الجديدة':[30.0875,31.3225],'المعادي':[29.9602,31.2569],'الجيزة':[30.0131,31.2089],'الدقي':[30.0385,31.2118],'المهندسين':[30.0561,31.2],'شبرا':[30.0803,31.245],'التجمع الخامس':[30.0074,31.4913],'حلوان':[29.8419,31.3342],'الشيخ زايد':[30.0131,30.9775],'6 أكتوبر':[29.9285,30.9188],'المطرية':[30.1214,31.3141],'حلمية الزيتون':[30.1046,31.3042],'حدائق القبة':[30.0861,31.2836],'عين شمس':[30.1311,31.3197]};
+var me=null,onlyFav=false,fav=[],fc=null;try{fav=JSON.parse(localStorage.getItem('favs-v1'))||[]}catch(e){}
+Object.keys(AREAS).forEach(function(k){['myLoc','fLoc'].forEach(function(i){var o=document.createElement('option');o.value=k;o.textContent=k;$(i).appendChild(o)})});
+function hav(a,b,c,d){var r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)*r/2),h=x*x+Math.cos(a*r)*Math.cos(c*r)*y*y;return 12742*Math.asin(Math.sqrt(h))}
+function dist(b){return me&&b.lat!=null?hav(me[0],me[1],b.lat,b.lng):null}
+function distTxt(b){var d=dist(b);return d<1?Math.round(d*1000)+' متر':d.toFixed(1)+' كم'}
+function mapUrl(b){var u='https://www.google.com/maps/search/?api=1&query=';return u+(b.lat!=null?b.lat+','+b.lng:encodeURIComponent(b.address))}
+function locMsg(t,e){var x=$('locM');x.textContent=t;x.className='locm'+(e?' e':'')}
+
+function fallbackArea(){
+ var v=$('myLoc').value||'المطرية';
+ $('myLoc').value=v;
+ setMe(AREAS[v][0],AREAS[v][1],'تم الاعتماد على منطقة '+v);
+}
+
+function geo(ok,onFail){
+ if(!navigator.geolocation){if(onFail)onFail();else fallbackArea();return}
+ locMsg('جاري تحديد موقعك…');
+ navigator.geolocation.getCurrentPosition(
+  function(p){ok(p.coords.latitude,p.coords.longitude)},
+  function(){if(onFail)onFail();else fallbackArea()},
+  {timeout:6000,enableHighAccuracy:false,maximumAge:120000}
+ );
+}
+
+function setMe(a,b,m){me=[a,b];$('so').value='d';render();var n=data.filter(function(x){return dist(x)!=null}).sort(function(x,y){return dist(x)-dist(y)})[0];locMsg(m+(n?' – أقرب محل: '+n.name+' (على بعد '+distTxt(n)+')':''))}
+$('myLoc').onchange=function(){var v=this.value;if(v)setMe(AREAS[v][0],AREAS[v][1],'الحلاقين مترتبين حسب القرب من '+v)};
+$('gpsB').onclick=function(){geo(function(a,b){$('myLoc').value='';setMe(a,b,'تم تحديد موقعك، الأقرب أولًا')},fallbackArea)};
+$('favB').onclick=function(){onlyFav=!onlyFav;this.textContent=onlyFav?'♥ المفضلة':'♡ المفضلة';render()};
+$('fLoc').onchange=function(){if(this.value){fc=AREAS[this.value];$('fLocT').textContent='تم تحديد الموقع ✔'}};
+$('fGps').onclick=function(){geo(function(a,b){fc=[a,b];$('fLocT').textContent='تم تحديد الموقع ✔'},function(){var v=$('fLoc').value||'المطرية';$('fLoc').value=v;fc=AREAS[v];$('fLocT').textContent='تم تحديد موقع '+v+' ✔'})};
+$('ordB').onclick=function(){tab='b';admDraw();$('ovAdm').classList.add('open')};
+function fillCat(){$('cat').innerHTML=cat.map(function(c){return '<option value="'+esc(c.n)+'">'}).join('')}
+$('addCat').onclick=function(){cat.forEach(function(c){svcRow(c.n,c.p)})};
+function cRow(n,p){var d=document.createElement('div');d.className='row';d.innerHTML='<input placeholder="نوع الحلاقة" value="'+esc(n)+'" aria-label="نوع الحلاقة"><input type="number" min="0" inputmode="numeric" placeholder="السعر" value="'+esc(p)+'" aria-label="السعر"><button type="button" aria-label="حذف">×</button>';d.lastChild.onclick=function(){d.remove()};$('cRows').appendChild(d)}
+function ordList(){var h=orders.length?'':'<p class="meta">لسه مفيش حجوزات.</p>';orders.forEach(function(o){h+='<div class="bk"><b>'+esc(o.bn)+'</b> – '+esc(o.d)+' '+esc(o.h)+'<br>'+esc(o.cn)+' – <a href="tel:'+esc(o.cp)+'" dir="ltr">'+esc(o.cp)+'</a><br>'+esc(o.sv)+' – <b>'+esc(o.tot)+' جنيه</b>'+(o.note?'<br><small>ملاحظة: '+esc(o.note)+'</small>':'')+'</div>'});return h}
+function admDraw(){var h='';var nt=isOwner?'':'<p class="err">الحفظ والتعديل متاح بس لحساب صاحب الموقع.</p>';
+ if(tab=='b'){h='<button id="aAdd">+ أضف حلاق</button>';if(!data.length)h+='<p class="meta">لسه مفيش حلاقين. اضغط «أضف حلاق» وابدأ.</p>';data.forEach(function(b){h+='<div class="tr"><span><b>'+esc(b.name)+'</b><br><small>'+esc(b.area)+' – '+b.services.length+' خدمة'+(b.services.length?' – من '+mn(b)+' جنيه':'')+'</small></span><button class="ghost" data-e="'+esc(b.id)+'">تعديل البيانات والأسعار</button><button class="ghost" data-x="'+esc(b.id)+'">حذف</button></div>'})}
+ if(tab=='c')h='<p class="meta">أنواع الحلاقة وأسعارها الافتراضية. بتظهر كاقتراحات لما تضيف خدمات لأي حلاق، وتقدر تغير السعر لكل حلاق.</p><div id="cRows"></div><div class="foot"><button class="ghost" id="cAdd">+ نوع جديد</button><button id="cSave">حفظ الأنواع</button></div>';
+ if(tab=='o')h=ordList();
+ if(tab=='s')h='<div class="g2"><div><label for="sFrom">أول ساعة حجز</label><input id="sFrom" type="number" min="0" max="23" value="'+cfg.from+'"></div><div><label for="sTo">آخر ساعة حجز</label><input id="sTo" type="number" min="0" max="23" value="'+cfg.to+'"></div></div><div class="foot"><button id="sSave">حفظ الإعدادات</button></div>';
+ $('admBody').innerHTML=nt+h;document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t==tab)});
+ if(tab=='c'){(cat.length?cat:[{n:'حلاقة شعر',p:''},{n:'تدريج',p:''},{n:'حلاقة دقن',p:''},{n:'حلاقة أطفال',p:''}]).forEach(function(c){cRow(c.n,c.p)})}}
+$('tabs').addEventListener('click',function(e){if(e.target.dataset.t){tab=e.target.dataset.t;admDraw()}});
+
+$('admBody').addEventListener('click',function(e){var t=e.target,id=t.id;
+ if(id=='aAdd')formOpen();
+ if(t.dataset.e)formOpen(t.dataset.e);
+ if(t.dataset.x){
+  if(t.dataset.sure){
+   if(db){db.doc('barbers/'+t.dataset.x).delete().then(function(){toast('تم الحذف')},function(){toast('مقدرناش نحذف')})}
+   else{data=data.filter(function(x){return x.id!=t.dataset.x});saveLocalBarbers();render();admDraw();toast('تم الحذف')}
+  }else{t.dataset.sure=1;t.textContent='اضغط تاني للتأكيد'}
+ }
+ if(id=='cAdd')cRow('','');
+ if(id=='cSave'){
+  var A=[];document.querySelectorAll('#cRows .row').forEach(function(r){var i=r.querySelectorAll('input'),n=i[0].value.trim(),p=parseFloat(i[1].value);if(n&&p>=0)A.push({n:n,p:p})});
+  cat=A;fillCat();
+  try{localStorage.setItem('cat-v1',JSON.stringify(A))}catch(e){}
+  if(db){db.doc('settings/catalog').set({list:A}).then(function(){toast('تم حفظ أنواع الحلاقة ✔')},function(){toast('تم حفظ الأنواع محليًا ✔')})}
+  else toast('تم حفظ أنواع الحلاقة ✔');
+ }
+ if(id=='sSave'){
+  var v={from:+$('sFrom').value,to:+$('sTo').value};
+  if(!(v.from>=0&&v.to<=23&&v.to>=v.from)){toast('راجع ساعات الحجز');return}
+  Object.assign(cfg,v);
+  try{localStorage.setItem('cfg-v1',JSON.stringify(cfg))}catch(e){}
+  if(db){db.doc('settings/main').set(v).then(function(){toast('تم حفظ الإعدادات ✔')},function(){toast('تم حفظ الإعدادات محليًا ✔')})}
+  else toast('تم حفظ الإعدادات ✔');
+ }
+});
+
+function flag(t){$('list').innerHTML='<p class="empty">'+t+'</p>'}
+async function init(){
+ loadLocal();
+ render();
+ if(typeof claude!=='undefined'&&claude.use){
+  try{var u=await claude.use('user');isOwner=!!(u&&await u.canEdit());if(u)uid=await u.id()}catch(e){}
+  try{db=await claude.use('db')}catch(e){}
+  try{assets=await claude.use('assets')}catch(e){}
+ }
+ if(isOwner)document.body.classList.add('own');
+ if(db){
+  db.collection('barbers').onSnapshot(function(sn){data=sn.docs.map(function(d){return Object.assign({},d.data(),{id:d.id})});loaded=true;render();if($('ovAdm').classList.contains('open')&&tab=='b')admDraw()},function(){render()});
+  db.collection('likes').onSnapshot(function(sn){lc={};sn.docs.forEach(function(d){var I=d.data().ids||[];I.forEach(function(x){lc[x]=(lc[x]||0)+1});if(d.id===uid)myL=I.slice()});render()},function(){});
+  if(uid)db.doc('data/users/'+uid+'/favs').onSnapshot(function(sn){if(sn.exists){fav=sn.data().ids||[];render()}},function(){});
+  db.doc('settings/main').onSnapshot(function(sn){if(sn.exists)Object.assign(cfg,sn.data())},function(){});
+  db.doc('settings/catalog').onSnapshot(function(sn){cat=sn.exists?(sn.data().list||[]):[];fillCat()},function(){});
+  if(isOwner)db.collection('bookings').onSnapshot(function(sn){orders=[];sn.docs.forEach(function(d){orders=orders.concat(d.data().list||[])});orders.sort(function(a,b){return (b.ts||0)-(a.ts||0)});$('ordB').textContent='لوحة التحكم ('+orders.length+')';if($('ovAdm').classList.contains('open')&&tab=='o')admDraw()},function(){});
+ }
+}
+
+$('dashB').onclick=function(){$('pw').value='';$('pwE').textContent='';$('ovPw').classList.add('open');$('pw').focus()};
+$('pw').addEventListener('keydown',function(e){if(e.key==='Enter')$('pwGo').click()});
+$('pwGo').onclick=function(){var v=$('pw').value.trim();if(!window.crypto||!crypto.subtle){$('pwE').textContent='المتصفح مش بيدعم التحقق.';return}
+ crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(function(b){var x=Array.from(new Uint8Array(b)).map(function(n){return ('0'+n.toString(16)).slice(-2)}).join('');
+  if(x==='ba723435a66e490530c3efdfeac868e06fde6e35dcc43fa8528fb1b2c9411ef5'){isOwner=true;document.body.classList.add('own');$('ovPw').classList.remove('open');tab='b';admDraw();$('ovAdm').classList.add('open')}else $('pwE').textContent='الباسورد غلط.'})};
+
+var lc={},myL=[];
+try{lc=JSON.parse(localStorage.getItem('likes-cnt-v1'))||{};myL=JSON.parse(localStorage.getItem('my-likes-v1'))||[]}catch(e){}
+function toggleLike(id){
+ var A=myL.slice(),k=A.indexOf(id);
+ if(k>-1){A.splice(k,1);lc[id]=Math.max(0,(lc[id]||1)-1)}else{A.push(id);lc[id]=(lc[id]||0)+1}
+ myL=A;render();
+ try{localStorage.setItem('likes-cnt-v1',JSON.stringify(lc));localStorage.setItem('my-likes-v1',JSON.stringify(myL))}catch(e){}
+ if(db&&uid)db.doc('likes/'+uid).set({ids:A}).catch(function(){})
+}
+function saveFav(){try{localStorage.setItem('favs-v1',JSON.stringify(fav))}catch(e){}if(db&&uid)db.doc('data/users/'+uid+'/favs').set({ids:fav}).catch(function(){})}
+init();
+</script>
+</body>
+</html>
